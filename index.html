@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Konstanta Fisika</title>
+
+    <style>
+       * {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    color: #1e293b;
+}
+
+header {
+    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.card h2 {
+    color: #1e3a8a;
+    margin-top: 0;
+}
+
+input, select, button {
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+input {
+    width: 100%;
+}
+
+select {
+    width: 100%;
+    background: white;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+th {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+.hasil {
+    font-weight: bold;
+    color: #2563eb;
+    background: #eff6ff;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+@media (max-width: 700px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    .card {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: white;
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.summary-card h3 {
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+.summary-card p {
+    margin: 0;
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Database Konstanta Fisika</h1>
+    <p>Informasi Konstanta dan Konversi Satuan</p>
+</header>
+
+<div class="container">
+    <div class="dashboard">
+
+    <div class="summary-card">
+        <h3>10</h3>
+        <p>Konstanta Fisika</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>6</h3>
+        <p>Jenis Konversi</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>2</h3>
+        <p>Fitur Utama</p>
+    </div>
+
+</div>
+
+    <div class="card">
+        <h2>Daftar Konstanta Fisika</h2>
+
+        <input type="text" id="cari"
+        placeholder="Cari nama konstanta..."
+        oninput="cariKonstanta()">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Simbol</th>
+                    <th>Nilai</th>
+                    <th>Satuan</th>
+                    <th>Ketidakpastian</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabel"></tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Kalkulator Konversi Satuan</h2>
+
+        <input type="number" id="angka"
+        placeholder="Masukkan nilai">
+
+       <select id="jenis">
+    <option value="km_m">Kilometer ke Meter</option>
+    <option value="m_km">Meter ke Kilometer</option>
+    <option value="m_cm">Meter ke Centimeter</option>
+    <option value="cm_m">Centimeter ke Meter</option>
+    <option value="kg_g">Kilogram ke Gram</option>
+    <option value="g_kg">Gram ke Kilogram</option>
+    <option value="g_mg">Gram ke Miligram</option>
+    <option value="mg_g">Miligram ke Gram</option>
+    <option value="jam_s">Jam ke Sekon</option>
+    <option value="menit_s">Menit ke Sekon</option>
+    <option value="s_menit">Sekon ke Menit</option>
+    <option value="c_f">Celsius ke Fahrenheit</option>
+    <option value="c_k">Celsius ke Kelvin</option>
+    <option value="f_c">Fahrenheit ke Celsius</option>
+    <option value="k_c">Kelvin ke Celsius</option>
+    <option value="j_cal">Joule ke Kalori</option>
+    <option value="cal_j">Kalori ke Joule</option>
+</select>
+
+        <br>
+
+        <button onclick="konversi()">Konversi</button>
+
+        <p class="hasil" id="hasil"></p>
+    </div>
+
+</div>
+
+<script>
+   const konstanta = [
+    {
+        nama: "Kecepatan Cahaya",
+        simbol: "c",
+        nilai: "299.792.458",
+        satuan: "m/s",
+        ketidakpastian: "Eksak"
+    },
+    {
+        nama: "Konstanta Gravitasi",
+        simbol: "G",
+        nilai: "6,67430 × 10⁻¹¹",
+        satuan: "m³/(kg s²)",
+        ketidakpastian: "1,5 × 10⁻¹⁵"
+    },
+    {
+        nama: "Konstanta Planck",
+        simbol: "h",
+        nilai: "6,62607015 × 10⁻³⁴",
+        satuan: "J s",
+        ketidakpastian: "Eksak"
+    },
+    {
+        nama: "Muatan Elektron",
+        simbol: "e",
+        nilai: "1,602176634 × 10⁻¹⁹",
+        satuan: "C",
+        ketidakpastian: "Eksak"
+    },
+    {
+        nama: "Percepatan Gravitasi Standar",
+        simbol: "g",
+        nilai: "9,80665",
+        satuan: "m/s²",
+        ketidakpastian: "Eksak (standar)"
+    },
+    {
+        nama: "Konstanta Boltzmann",
+        simbol: "k",
+        nilai: "1,380649 × 10⁻²³",
+        satuan: "J/K",
+        ketidakpastian: "Eksak"
+    },
+    {
+        nama: "Konstanta Avogadro",
+        simbol: "Nₐ",
+        nilai: "6,02214076 × 10²³",
+        satuan: "mol⁻¹",
+        ketidakpastian: "Eksak"
+    },
+    {
+        nama: "Konstanta Gas Universal",
+        simbol: "R",
+        nilai: "8,314462618",
+        satuan: "J/(mol K)",
+        ketidakpastian: "Eksak"
+    },
+    {
+        nama: "Massa Elektron",
+        simbol: "mₑ",
+        nilai: "9,1093837139 × 10⁻³¹",
+        satuan: "kg",
+        ketidakpastian: "2,8 × 10⁻⁴⁰ kg"
+    },
+    {
+        nama: "Massa Proton",
+        simbol: "mₚ",
+        nilai: "1,67262192595 × 10⁻²⁷",
+        satuan: "kg",
+        ketidakpastian: "5,2 × 10⁻³⁷ kg"
+    }
+];
+
+function tampilkanData(data) {
+    const tabel = document.getElementById("tabel");
+
+    tabel.innerHTML = "";
+
+    data.forEach(item => {
+        tabel.innerHTML += `
+            <tr>
+                <td>${item.nama}</td>
+                <td>${item.simbol}</td>
+                <td>${item.nilai}</td>
+                <td>${item.satuan}</td>
+                <td>${item.ketidakpastian}</td>
+            </tr>
+        `;
+    });
+}
+
+    function cariKonstanta() {
+        const kata = document.getElementById("cari")
+        .value.toLowerCase();
+
+        const hasil = konstanta.filter(item =>
+            item.nama.toLowerCase().includes(kata) ||
+            item.simbol.toLowerCase().includes(kata)
+        );
+
+        tampilkanData(hasil);
+    }
+
+    function konversi() {
+    const angka = parseFloat(
+        document.getElementById("angka").value
+    );
+
+    const jenis = document.getElementById("jenis").value;
+
+    if (isNaN(angka)) {
+        document.getElementById("hasil").innerText =
+        "Masukkan angka terlebih dahulu!";
+        return;
+    }
+
+    let hasil;
+
+    switch (jenis) {
+        case "km_m":
+            hasil = angka * 1000;
+            break;
+
+        case "m_km":
+            hasil = angka / 1000;
+            break;
+
+        case "m_cm":
+            hasil = angka * 100;
+            break;
+
+        case "cm_m":
+            hasil = angka / 100;
+            break;
+
+        case "kg_g":
+            hasil = angka * 1000;
+            break;
+
+        case "g_kg":
+            hasil = angka / 1000;
+            break;
+
+        case "g_mg":
+            hasil = angka * 1000;
+            break;
+
+        case "mg_g":
+            hasil = angka / 1000;
+            break;
+
+        case "jam_s":
+            hasil = angka * 3600;
+            break;
+
+        case "menit_s":
+            hasil = angka * 60;
+            break;
+
+        case "s_menit":
+            hasil = angka / 60;
+            break;
+
+        case "c_f":
+            hasil = (angka * 9 / 5) + 32;
+            break;
+
+        case "c_k":
+            hasil = angka + 273.15;
+            break;
+
+        case "f_c":
+            hasil = (angka - 32) * 5 / 9;
+            break;
+
+        case "k_c":
+            hasil = angka - 273.15;
+            break;
+
+        case "j_cal":
+            hasil = angka / 4.184;
+            break;
+
+        case "cal_j":
+            hasil = angka * 4.184;
+            break;
+    }
+    const satuanHasil = {
+    "km_m": "m",
+    "m_km": "km",
+    "m_cm": "cm",
+    "cm_m": "m",
+    "kg_g": "g",
+    "g_kg": "kg",
+    "g_mg": "mg",
+    "mg_g": "g",
+    "jam_s": "s",
+    "menit_s": "s",
+    "c_k": "K",
+    "f_c": "°C",
+    "k_c": "°C",
+    "j_cal": "cal",
+    "cal_j": "J"
+};
+
+const satuan = satuanHasil[jenis] || "";
+
+    document.getElementById("hasil").innerText =
+    "Hasil: " + hasil.toLocaleString("id-ID") + " " + satuan;
+}
+
+    tampilkanData(konstanta);
+</script>
+<div class="card">
+    <h2>Tentang Aplikasi</h2>
+
+    <p>
+        Database Konstanta Fisika merupakan aplikasi berbasis
+        web yang menyediakan informasi mengenai berbagai
+        konstanta fisika beserta nilai, simbol, satuan,
+        dan ketidakpastiannya.
+    </p>
+
+    <h3>Tujuan</h3>
+    <p>
+        Mempermudah mahasiswa dalam mencari dan memahami
+        nilai konstanta fisika serta melakukan konversi satuan.
+    </p>
+
+    <h3>Manfaat</h3>
+    <ul>
+        <li>Memudahkan pencarian konstanta fisika.</li>
+        <li>Membantu proses perhitungan fisika.</li>
+        <li>Mempermudah konversi berbagai satuan.</li>
+        <li>Menjadi media pembelajaran fisika digital.</li>
+    </ul>
+
+    <h3>Fitur Aplikasi</h3>
+    <ul>
+        <li>Database konstanta fisika.</li>
+        <li>Pencarian konstanta.</li>
+        <li>Kalkulator konversi satuan.</li>
+    </ul>
+</div>
+<div class="card">
+    <h2>Sumber Referensi</h2>
+
+    <p>
+        Data konstanta fisika dalam aplikasi ini mengacu
+        pada sumber referensi ilmiah berikut:
+    </p>
+
+    <ul>
+        <li>
+            <a href="https://physics.nist.gov/cuu/Constants/index.html"
+               target="_blank">
+                NIST - Fundamental Physical Constants
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.nist.gov/publications/codata-recommended-values-fundamental-physical-constants-2022"
+               target="_blank">
+                CODATA Recommended Values 2022
+            </a>
+        </li>
+    </ul>
+
+    <p>
+        <strong>Catatan:</strong> Nilai konstanta fisika
+        mengacu pada rekomendasi CODATA 2022.
+    </p>
+</div>
+</body>
+</html>
